@@ -4,7 +4,8 @@ export const translations = {
     META_DESCRIPTION: "Convert HDR AVIF images to shareable SDR images locally in your browser.",
     APP_SUBTITLE: "Local HDR to SDR conversion for images that look right everywhere.",
     QUICK_GUIDE:
-      "Open an HDR image, crop it if you need to, press convert and download the SDR result. Everything stays in your browser.",
+      "Open, drop or paste images to get started. Crop if needed, then convert and download. Everything stays in your browser.",
+    DROP_IMAGES: "Drop images here to import",
     LOCAL_BADGE: "Processed in your browser",
     GITHUB_KICKER: "Open source · Built by",
     GITHUB_PROFILE_LABEL: "View @davidgcs on GitHub",
@@ -199,7 +200,8 @@ export const translations = {
     META_DESCRIPTION: "Convierte imágenes HDR AVIF en imágenes SDR listas para compartir, en tu navegador.",
     APP_SUBTITLE: "Conversión local de HDR a SDR para imágenes que se ven bien en cualquier sitio.",
     QUICK_GUIDE:
-      "Abre una imagen HDR, recórtala si lo necesitas, pulsa convertir y descarga el resultado SDR. Todo ocurre en tu navegador.",
+      "Abre, arrastra o pega imágenes para empezar. Recorta si hace falta, convierte y descarga. Todo ocurre en tu navegador.",
+    DROP_IMAGES: "Suelta las imágenes aquí para importarlas",
     LOCAL_BADGE: "Procesado en tu navegador",
     GITHUB_KICKER: "Código abierto · Creado por",
     GITHUB_PROFILE_LABEL: "Ver @davidgcs en GitHub",

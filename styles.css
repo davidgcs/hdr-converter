@@ -22,6 +22,32 @@ body {
   transition: color 180ms ease, background 180ms ease;
 }
 
+.drop-hint {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  background: rgb(15 23 42 / 72%);
+  pointer-events: none;
+}
+
+.drop-hint span {
+  padding: clamp(24px, 6vw, 64px);
+  border: 2px dashed #93c5fd;
+  border-radius: 14px;
+  color: #fff;
+  background: #172033;
+  font-size: clamp(1.125rem, 3vw, 1.75rem);
+  font-weight: 700;
+  text-align: center;
+}
+
 button,
 input,
 select {

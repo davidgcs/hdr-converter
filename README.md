@@ -8,6 +8,9 @@ runs locally in the browser — no upload, no server.
 
 ## Features
 
+- Add multiple images to the list using the file picker, by dropping image files
+  anywhere in the window, or by pasting images with Ctrl+V (⌘V on Mac).
+  Pasting imports image data provided by the clipboard, not text or image links.
 - Preview, crop and convert HDR images to SDR, side by side. A crop applies as
   soon as you press **Done**, with no need to convert again, and stays visible
   on the source as the kept area.
