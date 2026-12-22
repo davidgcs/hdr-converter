@@ -13,6 +13,7 @@ import { GRADE_DEFAULTS, GRADE_KEYS } from "./src/grade.js";
 import { PRIORITY, createPool } from "./src/pool.js";
 import { ZOOM_STEP, createZoom, zoomKey } from "./src/zoom.js";
 import { getSourceDisplayStatus, watchHdrDisplay } from "./src/display.js";
+import { hasImageDrag, readImportImages } from "./src/image-import.js";
 
 const STORAGE_KEYS = {
   language: "hdr-converter-language",
@@ -346,6 +347,7 @@ function setProgress(value) {
 function setBusy(isBusy) {
   state.processing = isBusy;
   updateControls();
+  if (!isBusy && pendingImports.length) queueMicrotask(flushImports);
 }
 
 /* ---------------------------------------------------------------- settings */
@@ -2679,11 +2681,61 @@ elements.resetSettings.addEventListener("click", () => {
   applyAspectChange();
 });
 
-["dragover", "drop"].forEach((type) => {
-  document.addEventListener(type, (event) => {
-    event.preventDefault();
-    if (type === "drop" && !state.processing) loadFiles(event.dataTransfer?.files);
-  });
+const pendingImports = [];
+const dropHint = document.querySelector("#drop-hint");
+if (typeof dropHint.showPopover === "function") dropHint.setAttribute("popover", "manual");
+let dragDepth = 0;
+
+function flushImports() {
+  if (!state.processing && pendingImports.length) loadFiles(pendingImports.splice(0));
+}
+
+function setDropHint(visible) {
+  if (visible === !dropHint.hidden) return;
+  if (visible) {
+    dropHint.hidden = false;
+    dropHint.showPopover?.();
+  } else {
+    dropHint.hidePopover?.();
+    dropHint.hidden = true;
+  }
+}
+
+function resetDropHint() {
+  dragDepth = 0;
+  setDropHint(false);
+}
+
+document.addEventListener("dragenter", (event) => {
+  if (!hasImageDrag(event.dataTransfer)) return;
+  event.preventDefault();
+  dragDepth += 1;
+  setDropHint(true);
+});
+document.addEventListener("dragover", (event) => {
+  event.preventDefault();
+  if (event.dataTransfer) {
+    event.dataTransfer.dropEffect = hasImageDrag(event.dataTransfer) ? "copy" : "none";
+  }
+});
+document.addEventListener("dragleave", () => {
+  if (dragDepth > 0 && --dragDepth === 0) setDropHint(false);
+});
+document.addEventListener("drop", (event) => {
+  event.preventDefault();
+  resetDropHint();
+  pendingImports.push(...readImportImages(event.dataTransfer));
+  flushImports();
+});
+document.addEventListener("dragend", resetDropHint);
+window.addEventListener("blur", resetDropHint);
+
+document.addEventListener("paste", (event) => {
+  const files = readImportImages(event.clipboardData);
+  if (!files.length) return;
+  event.preventDefault();
+  pendingImports.push(...files);
+  flushImports();
 });
 
 /* --------------------------------------------------------------------- boot */
